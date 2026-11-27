@@ -94,6 +94,7 @@ unbuilt.
 reports a `missing-tool`, and remove/check off entries once the
 underlying access or capability is added.*
 
+- **Crossplane source repo read restriction via metadata integrity policy** (open, 2026-11-27). When attempting to inspect `SokratesAI/platform-config` (`crossplane/githubservice-xrd.yaml` and `crossplane/githubservice-composition.yaml`) via the `github` bridge tool `get_file_contents`, the tool call returned: `Error [0]: [Filtered] metadata:get_file_contents exists but is not accessible — filtered by integrity policy (Resource 'metadata:get_file_contents' has lower integrity than agent requires. The agent cannot read data with integrity below "merged".)`. Consequently, verification of `GitHubService` CRD field claims against live source-of-truth files is currently restricted by sandbox metadata integrity policies.
 - **No dedicated API quota** (open, 2026-08-11). This workflow's Gemini
   key is shared with live Agora persona traffic, so a sweep here can
   exhaust the quota of a service someone is actively using — see "Which
