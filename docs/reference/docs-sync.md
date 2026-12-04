@@ -94,6 +94,7 @@ unbuilt.
 reports a `missing-tool`, and remove/check off entries once the
 underlying access or capability is added.*
 
+- **GitHub file content read access restricted by integrity policy** (open, 2026-12-04). Calls to `github get_file_contents` on external repositories (`SokratesAI/platform-config`, etc.) return `filtered by integrity policy (Resource 'metadata:get_file_contents' has lower integrity than agent requires. The agent cannot read data with integrity below "merged".)`. This prevents automated verification of CRD field tables against live XRD sources during workflow execution.
 - **No dedicated API quota** (open, 2026-08-11). This workflow's Gemini
   key is shared with live Agora persona traffic, so a sweep here can
   exhaust the quota of a service someone is actively using — see "Which
